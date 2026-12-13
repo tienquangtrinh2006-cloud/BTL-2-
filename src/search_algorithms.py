@@ -63,6 +63,8 @@ def heuristic_largest_misplaced(state: HanoiState, goal_peg: int = 2) -> int:
 def solve_bfs(num_disks: int) -> SolveResult:
     # giai bai toan bang tim kiem theo chieu rong (BFS)
     # dam bao tim duoc duong di ngan nhat (2^n - 1 buoc)
+    if num_disks <= 0:
+        raise ValueError("So luong dia phai lon hon hoac bang 1")
     start_time = time.perf_counter()
     start_state = HanoiState.create_initial(num_disks)
     goal_state = HanoiState.create_goal(num_disks)
@@ -120,6 +122,8 @@ def solve_bfs(num_disks: int) -> SolveResult:
 def solve_dfs(num_disks: int) -> SolveResult:
     # giai bai toan bang tim kiem theo chieu sau (DFS) co danh dau trang thai da tham
     # khong dam bao toi uu ve so buoc, dung de so sanh voi BFS va A*
+    if num_disks <= 0:
+        raise ValueError("So luong dia phai lon hon hoac bang 1")
     start_time = time.perf_counter()
     start_state = HanoiState.create_initial(num_disks)
     goal_state = HanoiState.create_goal(num_disks)
@@ -177,13 +181,18 @@ def solve_dfs(num_disks: int) -> SolveResult:
 def solve_astar(num_disks: int) -> SolveResult:
     # giai bai toan bang thuat toan A* voi ham f(n) = g(n) + h(n)
     # h(n) la heuristic_largest_misplaced (admissible nen dam bao loi giai toi uu)
+    if num_disks <= 0:
+        raise ValueError("So luong dia phai lon hon hoac bang 1")
     start_time = time.perf_counter()
     start_state = HanoiState.create_initial(num_disks)
     goal_state = HanoiState.create_goal(num_disks)
 
-    # hang doi uu tien luu tuple (f_score, g_score, trang_thai)
+    # them bien dem tie_breaker de tranh loi so sanh truc tiep 2 HanoiState khi f va g bang nhau
+    tie_breaker = 0
     start_h = heuristic_largest_misplaced(start_state)
-    open_heap: List[Tuple[int, int, HanoiState]] = [(start_h, 0, start_state)]
+    open_heap: List[Tuple[int, int, int, HanoiState]] = [
+        (start_h, 0, tie_breaker, start_state)
+    ]
     g_score: Dict[HanoiState, int] = {start_state: 0}
     parent_map: Dict[HanoiState, Tuple[Optional[HanoiState], Optional[Move]]] = {
         start_state: (None, None)
@@ -197,7 +206,7 @@ def solve_astar(num_disks: int) -> SolveResult:
         if len(open_heap) > max_frontier:
             max_frontier = len(open_heap)
 
-        _, curr_g, current = heapq.heappop(open_heap)
+        _, curr_g, _, current = heapq.heappop(open_heap)
         if current in closed_set:
             continue
         closed_set.add(current)
@@ -227,7 +236,8 @@ def solve_astar(num_disks: int) -> SolveResult:
                 g_score[next_state] = tentative_g
                 parent_map[next_state] = (current, move)
                 f_score = tentative_g + heuristic_largest_misplaced(next_state)
-                heapq.heappush(open_heap, (f_score, tentative_g, next_state))
+                tie_breaker += 1
+                heapq.heappush(open_heap, (f_score, tentative_g, tie_breaker, next_state))
 
     elapsed_ms = (time.perf_counter() - start_time) * 1000.0
     return SolveResult(

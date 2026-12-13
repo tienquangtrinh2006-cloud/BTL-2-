@@ -28,12 +28,16 @@ class HanoiState:
     @classmethod
     def create_initial(cls, num_disks: int) -> "HanoiState":
         # khoi tao trang thai ban dau: tat ca dia nam o coc A (index 0)
+        if num_disks <= 0:
+            raise ValueError("So luong dia phai lon hon hoac bang 1")
         initial_peg = tuple(range(num_disks, 0, -1))
         return cls((initial_peg, (), ()))
 
     @classmethod
     def create_goal(cls, num_disks: int) -> "HanoiState":
         # khoi tao trang thai dich: tat ca dia nam o coc C (index 2)
+        if num_disks <= 0:
+            raise ValueError("So luong dia phai lon hon hoac bang 1")
         goal_peg = tuple(range(num_disks, 0, -1))
         return cls(((), (), goal_peg))
 
@@ -51,13 +55,18 @@ class HanoiState:
         # kiem tra tinh hop le cua trang thai:
         # 1. phai co dung 3 coc
         # 2. tren moi coc, dia duoi phai lon hon dia tren (giam dan tu day len dinh)
+        # 3. khong co dia bi trung lap va tap dia phai lien tuc tu 1..n
         if len(self.pegs) != 3:
             return False
+        seen_disks = []
         for peg in self.pegs:
             for i in range(len(peg) - 1):
                 if peg[i] <= peg[i + 1]:
                     return False
-        return True
+            seen_disks.extend(peg)
+        if not seen_disks:
+            return False
+        return sorted(seen_disks) == list(range(1, len(seen_disks) + 1))
 
     def is_goal(self, goal_peg_idx: int = 2) -> bool:
         # kiem tra xem tat ca dia da chuyen sang coc dich chua
