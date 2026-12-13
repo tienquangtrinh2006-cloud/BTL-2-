@@ -1,4 +1,4 @@
-﻿# BTL-2: He thong giai bai toan Thap Ha Noi
+# BTL-2: He thong giai bai toan Thap Ha Noi
 
 Chuong trinh Python giai bai toan Thap Ha Noi voi so luong dia tuy chon, ap dung cac phuong phap tim kiem trong khong gian trang thai (**BFS**, **DFS**, **A\***), phuong phap **De quy**, giao dien mo phong **Tkinter**, va module thuc nghiem xuat bao cao danh gia.
 
