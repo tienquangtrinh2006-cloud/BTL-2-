@@ -1,0 +1,67 @@
+KET QUA THUC NGHIEM VA DANH GIA BAI TOAN THAP HA NOI
+==============================================================================
+
+1. SO SANH CAC THUAT TOAN (De quy, A*, BFS, DFS)
+------------------------------------------------------------------------------
+  n | Thuat toan |  So buoc |  Toi uu | Trang thai | Frontier | Thoi gian (ms)
+------------------------------------------------------------------------------
+  1 | De quy     |        1 |      Co |          1 |        1 |         0.0063
+  1 | A*         |        1 |      Co |          2 |        2 |         0.0461
+  1 | BFS        |        1 |      Co |          3 |        2 |         0.0444
+  1 | DFS        |        1 |      Co |          2 |        2 |         0.0137
+  2 | De quy     |        3 |      Co |          3 |        2 |         0.0048
+  2 | A*         |        3 |      Co |          5 |        3 |         0.0677
+  2 | BFS        |        3 |      Co |          7 |        4 |         0.0718
+  2 | DFS        |        5 |   Khong |          7 |        3 |         0.0648
+  3 | De quy     |        7 |      Co |          7 |        3 |         0.0065
+  3 | A*         |        7 |      Co |         14 |        4 |         0.1807
+  3 | BFS        |        7 |      Co |         25 |        8 |         0.2524
+  3 | DFS        |        9 |   Khong |         10 |        6 |         0.0941
+  4 | De quy     |       15 |      Co |         15 |        4 |         0.0109
+  4 | A*         |       15 |      Co |         41 |       11 |         0.5667
+  4 | BFS        |       15 |      Co |         71 |       16 |         0.7129
+  4 | DFS        |       29 |   Khong |         43 |       15 |         0.4112
+  5 | De quy     |       31 |      Co |         31 |        5 |         0.0209
+  5 | A*         |       31 |      Co |        122 |       16 |         1.5335
+  5 | BFS        |       31 |      Co |        233 |       32 |         2.3561
+  5 | DFS        |       81 |   Khong |         82 |       42 |         0.8052
+  6 | De quy     |       63 |      Co |         63 |        6 |         0.0415
+  6 | A*         |       63 |      Co |        365 |       47 |         5.3881
+  6 | BFS        |       63 |      Co |        687 |       64 |         6.8121
+  6 | DFS        |      245 |   Khong |        367 |      123 |         3.4941
+  7 | De quy     |      127 |      Co |        127 |        7 |         0.0820
+  7 | A*         |      127 |      Co |       1094 |       64 |        13.2962
+  7 | BFS        |      127 |      Co |       2145 |      128 |        21.6201
+  7 | DFS        |      729 |   Khong |        730 |      366 |         7.1302
+  8 | De quy     |      255 |      Co |        255 |        8 |         0.1678
+  8 | A*         |      255 |      Co |       3281 |      191 |        41.7441
+  8 | BFS        |      255 |      Co |       6391 |      256 |        84.6735
+  8 | DFS        |     2189 |   Khong |       3283 |     1095 |        34.3042
+
+2. PHAN TICH SO BUOC TOI THIEU T(n) = 2^n - 1
+------------------------------------------------------------------------------
+  n |  Toi thieu (2^n-1) |   Khong gian 3^n |  Thoi gian De quy (ms)
+------------------------------------------------------------------------------
+  1 |                  1 |                3 |                 0.0051
+  2 |                  3 |                9 |                 0.0040
+  3 |                  7 |               27 |                 0.0060
+  4 |                 15 |               81 |                 0.0112
+  5 |                 31 |              243 |                 0.0213
+  6 |                 63 |              729 |                 0.0427
+  7 |                127 |             2187 |                 0.0929
+  8 |                255 |             6561 |                 0.1703
+  9 |                511 |            19683 |                 0.3761
+ 10 |               1023 |            59049 |                 0.7015
+ 11 |               2047 |           177147 |                 1.4742
+ 12 |               4095 |           531441 |                 2.8812
+ 13 |               8191 |          1594323 |                 5.9819
+ 14 |              16383 |          4782969 |                11.9965
+ 15 |              32767 |         14348907 |                42.7043
+
+3. NHAN XET DANH GIA
+------------------------------------------------------------------------------
+- De quy: luon cho loi giai toi uu 2^n - 1 buoc, nhanh nhat va ton it bo nho nhat (O(n)).
+- A* (heuristic h(s) = 2^(k-1)): luon tim duoc loi giai toi uu, so trang thai duyet it hon BFS ro ret.
+- BFS: dam bao loi giai toi uu, nhung phai duyet gan nhu toan bo khong gian trang thai 3^n.
+- DFS: khong dam bao toi uu (so buoc thuong lon hon 2^n - 1 rat nhieu), de di vong neu khong co heuristic.
+- So buoc toi thieu tang theo ham mu 2^n - 1, moi lan tang them 1 dia thi so buoc tang gap doi.

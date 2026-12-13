@@ -1,0 +1,461 @@
+{
+  "comparison": [
+    {
+      "n": 1,
+      "algorithm": "De quy",
+      "num_steps": 1,
+      "theoretical_min_steps": 1,
+      "is_optimal": true,
+      "states_explored": 1,
+      "max_frontier": 1,
+      "execution_time_ms": 0.0063
+    },
+    {
+      "n": 1,
+      "algorithm": "A*",
+      "num_steps": 1,
+      "theoretical_min_steps": 1,
+      "is_optimal": true,
+      "states_explored": 2,
+      "max_frontier": 2,
+      "execution_time_ms": 0.0461
+    },
+    {
+      "n": 1,
+      "algorithm": "BFS",
+      "num_steps": 1,
+      "theoretical_min_steps": 1,
+      "is_optimal": true,
+      "states_explored": 3,
+      "max_frontier": 2,
+      "execution_time_ms": 0.0444
+    },
+    {
+      "n": 1,
+      "algorithm": "DFS",
+      "num_steps": 1,
+      "theoretical_min_steps": 1,
+      "is_optimal": true,
+      "states_explored": 2,
+      "max_frontier": 2,
+      "execution_time_ms": 0.0137
+    },
+    {
+      "n": 2,
+      "algorithm": "De quy",
+      "num_steps": 3,
+      "theoretical_min_steps": 3,
+      "is_optimal": true,
+      "states_explored": 3,
+      "max_frontier": 2,
+      "execution_time_ms": 0.0048
+    },
+    {
+      "n": 2,
+      "algorithm": "A*",
+      "num_steps": 3,
+      "theoretical_min_steps": 3,
+      "is_optimal": true,
+      "states_explored": 5,
+      "max_frontier": 3,
+      "execution_time_ms": 0.0677
+    },
+    {
+      "n": 2,
+      "algorithm": "BFS",
+      "num_steps": 3,
+      "theoretical_min_steps": 3,
+      "is_optimal": true,
+      "states_explored": 7,
+      "max_frontier": 4,
+      "execution_time_ms": 0.0718
+    },
+    {
+      "n": 2,
+      "algorithm": "DFS",
+      "num_steps": 5,
+      "theoretical_min_steps": 3,
+      "is_optimal": false,
+      "states_explored": 7,
+      "max_frontier": 3,
+      "execution_time_ms": 0.0648
+    },
+    {
+      "n": 3,
+      "algorithm": "De quy",
+      "num_steps": 7,
+      "theoretical_min_steps": 7,
+      "is_optimal": true,
+      "states_explored": 7,
+      "max_frontier": 3,
+      "execution_time_ms": 0.0065
+    },
+    {
+      "n": 3,
+      "algorithm": "A*",
+      "num_steps": 7,
+      "theoretical_min_steps": 7,
+      "is_optimal": true,
+      "states_explored": 14,
+      "max_frontier": 4,
+      "execution_time_ms": 0.1807
+    },
+    {
+      "n": 3,
+      "algorithm": "BFS",
+      "num_steps": 7,
+      "theoretical_min_steps": 7,
+      "is_optimal": true,
+      "states_explored": 25,
+      "max_frontier": 8,
+      "execution_time_ms": 0.2524
+    },
+    {
+      "n": 3,
+      "algorithm": "DFS",
+      "num_steps": 9,
+      "theoretical_min_steps": 7,
+      "is_optimal": false,
+      "states_explored": 10,
+      "max_frontier": 6,
+      "execution_time_ms": 0.0941
+    },
+    {
+      "n": 4,
+      "algorithm": "De quy",
+      "num_steps": 15,
+      "theoretical_min_steps": 15,
+      "is_optimal": true,
+      "states_explored": 15,
+      "max_frontier": 4,
+      "execution_time_ms": 0.0109
+    },
+    {
+      "n": 4,
+      "algorithm": "A*",
+      "num_steps": 15,
+      "theoretical_min_steps": 15,
+      "is_optimal": true,
+      "states_explored": 41,
+      "max_frontier": 11,
+      "execution_time_ms": 0.5667
+    },
+    {
+      "n": 4,
+      "algorithm": "BFS",
+      "num_steps": 15,
+      "theoretical_min_steps": 15,
+      "is_optimal": true,
+      "states_explored": 71,
+      "max_frontier": 16,
+      "execution_time_ms": 0.7129
+    },
+    {
+      "n": 4,
+      "algorithm": "DFS",
+      "num_steps": 29,
+      "theoretical_min_steps": 15,
+      "is_optimal": false,
+      "states_explored": 43,
+      "max_frontier": 15,
+      "execution_time_ms": 0.4112
+    },
+    {
+      "n": 5,
+      "algorithm": "De quy",
+      "num_steps": 31,
+      "theoretical_min_steps": 31,
+      "is_optimal": true,
+      "states_explored": 31,
+      "max_frontier": 5,
+      "execution_time_ms": 0.0209
+    },
+    {
+      "n": 5,
+      "algorithm": "A*",
+      "num_steps": 31,
+      "theoretical_min_steps": 31,
+      "is_optimal": true,
+      "states_explored": 122,
+      "max_frontier": 16,
+      "execution_time_ms": 1.5335
+    },
+    {
+      "n": 5,
+      "algorithm": "BFS",
+      "num_steps": 31,
+      "theoretical_min_steps": 31,
+      "is_optimal": true,
+      "states_explored": 233,
+      "max_frontier": 32,
+      "execution_time_ms": 2.3561
+    },
+    {
+      "n": 5,
+      "algorithm": "DFS",
+      "num_steps": 81,
+      "theoretical_min_steps": 31,
+      "is_optimal": false,
+      "states_explored": 82,
+      "max_frontier": 42,
+      "execution_time_ms": 0.8052
+    },
+    {
+      "n": 6,
+      "algorithm": "De quy",
+      "num_steps": 63,
+      "theoretical_min_steps": 63,
+      "is_optimal": true,
+      "states_explored": 63,
+      "max_frontier": 6,
+      "execution_time_ms": 0.0415
+    },
+    {
+      "n": 6,
+      "algorithm": "A*",
+      "num_steps": 63,
+      "theoretical_min_steps": 63,
+      "is_optimal": true,
+      "states_explored": 365,
+      "max_frontier": 47,
+      "execution_time_ms": 5.3881
+    },
+    {
+      "n": 6,
+      "algorithm": "BFS",
+      "num_steps": 63,
+      "theoretical_min_steps": 63,
+      "is_optimal": true,
+      "states_explored": 687,
+      "max_frontier": 64,
+      "execution_time_ms": 6.8121
+    },
+    {
+      "n": 6,
+      "algorithm": "DFS",
+      "num_steps": 245,
+      "theoretical_min_steps": 63,
+      "is_optimal": false,
+      "states_explored": 367,
+      "max_frontier": 123,
+      "execution_time_ms": 3.4941
+    },
+    {
+      "n": 7,
+      "algorithm": "De quy",
+      "num_steps": 127,
+      "theoretical_min_steps": 127,
+      "is_optimal": true,
+      "states_explored": 127,
+      "max_frontier": 7,
+      "execution_time_ms": 0.082
+    },
+    {
+      "n": 7,
+      "algorithm": "A*",
+      "num_steps": 127,
+      "theoretical_min_steps": 127,
+      "is_optimal": true,
+      "states_explored": 1094,
+      "max_frontier": 64,
+      "execution_time_ms": 13.2962
+    },
+    {
+      "n": 7,
+      "algorithm": "BFS",
+      "num_steps": 127,
+      "theoretical_min_steps": 127,
+      "is_optimal": true,
+      "states_explored": 2145,
+      "max_frontier": 128,
+      "execution_time_ms": 21.6201
+    },
+    {
+      "n": 7,
+      "algorithm": "DFS",
+      "num_steps": 729,
+      "theoretical_min_steps": 127,
+      "is_optimal": false,
+      "states_explored": 730,
+      "max_frontier": 366,
+      "execution_time_ms": 7.1302
+    },
+    {
+      "n": 8,
+      "algorithm": "De quy",
+      "num_steps": 255,
+      "theoretical_min_steps": 255,
+      "is_optimal": true,
+      "states_explored": 255,
+      "max_frontier": 8,
+      "execution_time_ms": 0.1678
+    },
+    {
+      "n": 8,
+      "algorithm": "A*",
+      "num_steps": 255,
+      "theoretical_min_steps": 255,
+      "is_optimal": true,
+      "states_explored": 3281,
+      "max_frontier": 191,
+      "execution_time_ms": 41.7441
+    },
+    {
+      "n": 8,
+      "algorithm": "BFS",
+      "num_steps": 255,
+      "theoretical_min_steps": 255,
+      "is_optimal": true,
+      "states_explored": 6391,
+      "max_frontier": 256,
+      "execution_time_ms": 84.6735
+    },
+    {
+      "n": 8,
+      "algorithm": "DFS",
+      "num_steps": 2189,
+      "theoretical_min_steps": 255,
+      "is_optimal": false,
+      "states_explored": 3283,
+      "max_frontier": 1095,
+      "execution_time_ms": 34.3042
+    }
+  ],
+  "min_steps_analysis": [
+    {
+      "n": 1,
+      "min_steps_formula": 1,
+      "recursive_steps": 1,
+      "matches_formula": true,
+      "total_state_space_3n": 3,
+      "recursive_calls": 1,
+      "execution_time_ms": 0.0051
+    },
+    {
+      "n": 2,
+      "min_steps_formula": 3,
+      "recursive_steps": 3,
+      "matches_formula": true,
+      "total_state_space_3n": 9,
+      "recursive_calls": 3,
+      "execution_time_ms": 0.004
+    },
+    {
+      "n": 3,
+      "min_steps_formula": 7,
+      "recursive_steps": 7,
+      "matches_formula": true,
+      "total_state_space_3n": 27,
+      "recursive_calls": 7,
+      "execution_time_ms": 0.006
+    },
+    {
+      "n": 4,
+      "min_steps_formula": 15,
+      "recursive_steps": 15,
+      "matches_formula": true,
+      "total_state_space_3n": 81,
+      "recursive_calls": 15,
+      "execution_time_ms": 0.0112
+    },
+    {
+      "n": 5,
+      "min_steps_formula": 31,
+      "recursive_steps": 31,
+      "matches_formula": true,
+      "total_state_space_3n": 243,
+      "recursive_calls": 31,
+      "execution_time_ms": 0.0213
+    },
+    {
+      "n": 6,
+      "min_steps_formula": 63,
+      "recursive_steps": 63,
+      "matches_formula": true,
+      "total_state_space_3n": 729,
+      "recursive_calls": 63,
+      "execution_time_ms": 0.0427
+    },
+    {
+      "n": 7,
+      "min_steps_formula": 127,
+      "recursive_steps": 127,
+      "matches_formula": true,
+      "total_state_space_3n": 2187,
+      "recursive_calls": 127,
+      "execution_time_ms": 0.0929
+    },
+    {
+      "n": 8,
+      "min_steps_formula": 255,
+      "recursive_steps": 255,
+      "matches_formula": true,
+      "total_state_space_3n": 6561,
+      "recursive_calls": 255,
+      "execution_time_ms": 0.1703
+    },
+    {
+      "n": 9,
+      "min_steps_formula": 511,
+      "recursive_steps": 511,
+      "matches_formula": true,
+      "total_state_space_3n": 19683,
+      "recursive_calls": 511,
+      "execution_time_ms": 0.3761
+    },
+    {
+      "n": 10,
+      "min_steps_formula": 1023,
+      "recursive_steps": 1023,
+      "matches_formula": true,
+      "total_state_space_3n": 59049,
+      "recursive_calls": 1023,
+      "execution_time_ms": 0.7015
+    },
+    {
+      "n": 11,
+      "min_steps_formula": 2047,
+      "recursive_steps": 2047,
+      "matches_formula": true,
+      "total_state_space_3n": 177147,
+      "recursive_calls": 2047,
+      "execution_time_ms": 1.4742
+    },
+    {
+      "n": 12,
+      "min_steps_formula": 4095,
+      "recursive_steps": 4095,
+      "matches_formula": true,
+      "total_state_space_3n": 531441,
+      "recursive_calls": 4095,
+      "execution_time_ms": 2.8812
+    },
+    {
+      "n": 13,
+      "min_steps_formula": 8191,
+      "recursive_steps": 8191,
+      "matches_formula": true,
+      "total_state_space_3n": 1594323,
+      "recursive_calls": 8191,
+      "execution_time_ms": 5.9819
+    },
+    {
+      "n": 14,
+      "min_steps_formula": 16383,
+      "recursive_steps": 16383,
+      "matches_formula": true,
+      "total_state_space_3n": 4782969,
+      "recursive_calls": 16383,
+      "execution_time_ms": 11.9965
+    },
+    {
+      "n": 15,
+      "min_steps_formula": 32767,
+      "recursive_steps": 32767,
+      "matches_formula": true,
+      "total_state_space_3n": 14348907,
+      "recursive_calls": 32767,
+      "execution_time_ms": 42.7043
+    }
+  ]
+}
