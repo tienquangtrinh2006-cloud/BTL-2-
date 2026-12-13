@@ -1,0 +1,64 @@
+{
+  "problem_name": "Bai toan Thap Ha Noi (Tower of Hanoi)",
+  "description": "Co so tri thuc va bo du lieu kiem thu cho he thong giai bai toan Thap Ha Noi voi 3 coc A, B, C va n dia.",
+  "pegs": ["A", "B", "C"],
+  "state_representation": {
+    "format": "Tuple gom 3 tuple con bieu dien 3 coc (A, B, C), moi coc chua cac chi so dia tu day len dinh",
+    "disk_numbering": "1 la dia nho nhat, n la dia lon nhat",
+    "total_valid_states_formula": "3^n"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Di chuyen tung dia",
+      "description": "Moi buoc chi duoc phep di chuyen dung 1 dia."
+    },
+    {
+      "id": "R2",
+      "name": "Lay dia o dinh",
+      "description": "Chi duoc phep lay dia nam o tren cung (dinh) cua mot coc khong rong."
+    },
+    {
+      "id": "R3",
+      "name": "Rang buoc kich thuoc",
+      "description": "Khong bao gio duoc dat dia co kich thuoc lon hon len tren dia co kich thuoc nho hon."
+    }
+  ],
+  "operators": [
+    {"id": "OP1", "from": "A", "to": "B", "precondition": "A khong rong va (B rong hoac top(A) < top(B))"},
+    {"id": "OP2", "from": "A", "to": "C", "precondition": "A khong rong va (C rong hoac top(A) < top(C))"},
+    {"id": "OP3", "from": "B", "to": "A", "precondition": "B khong rong va (A rong hoac top(B) < top(A))"},
+    {"id": "OP4", "from": "B", "to": "C", "precondition": "B khong rong va (C rong hoac top(B) < top(C))"},
+    {"id": "OP5", "from": "C", "to": "A", "precondition": "C khong rong va (A rong hoac top(C) < top(A))"},
+    {"id": "OP6", "from": "C", "to": "B", "precondition": "C khong rong va (B rong hoac top(C) < top(B))"}
+  ],
+  "heuristics": {
+    "largest_misplaced_disk": {
+      "formula": "h(s) = 2^(k - 1) neu dia lon nhat chua nam o coc dich la k, nguoc lai h(s) = 0",
+      "admissible": true,
+      "explanation": "De dua dia k ve coc dich va xep lai k-1 dia nho hon len tren no, can it nhat 1 + (2^(k-1) - 1) = 2^(k-1) buoc."
+    }
+  },
+  "theoretical_min_steps_formula": "T(n) = 2^n - 1",
+  "benchmark_configs": {
+    "search_comparison_n_values": [1, 2, 3, 4, 5, 6, 7, 8],
+    "min_steps_analysis_n_values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  },
+  "sample_states": [
+    {
+      "name": "Trang thai dau n=3",
+      "pegs": [[3, 2, 1], [], []],
+      "expected_valid": true
+    },
+    {
+      "name": "Trang thai trung gian hop le n=3",
+      "pegs": [[3], [2, 1], []],
+      "expected_valid": true
+    },
+    {
+      "name": "Trang thai khong hop le (dia lon tren dia nho)",
+      "pegs": [[1, 3], [2], []],
+      "expected_valid": false
+    }
+  ]
+}
